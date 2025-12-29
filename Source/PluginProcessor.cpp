@@ -154,7 +154,12 @@ void AudioPluginsAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer,
     {
         auto* channelData = buffer.getWritePointer (channel);
 
-        // ..do something to the data...
+        // samples  to rate to volume 
+        for (int sample = 0; sample < buffer.getNumSamples(); ++sample) {
+            channelData[sample] = buffer.getSample(channel, sample) * rawvolume;
+
+
+        }
     }
 }
 

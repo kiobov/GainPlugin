@@ -15,7 +15,13 @@ AudioPluginsAudioProcessorEditor::AudioPluginsAudioProcessorEditor (AudioPlugins
 {
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
-    setSize (400, 300);
+    setSize (200, 400);
+    gainSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
+    gainSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, true, 100, 25);
+    gainSlider.setRange(-48.0, 0.0);
+    gainSlider.setValue(-1.0);
+    gainSlider.addListener(this);
+    addAndMakeVisible(gainSlider);
 }
 
 AudioPluginsAudioProcessorEditor::~AudioPluginsAudioProcessorEditor()
@@ -28,13 +34,21 @@ void AudioPluginsAudioProcessorEditor::paint (juce::Graphics& g)
     // (Our component is opaque, so we must completely fill the background with a solid colour)
     g.fillAll (getLookAndFeel().findColour (juce::ResizableWindow::backgroundColourId));
 
-    g.setColour (juce::Colours::white);
-    g.setFont (juce::FontOptions (15.0f));
-    g.drawFittedText ("Hello World!", getLocalBounds(), juce::Justification::centred, 1);
+
+    
 }
 
 void AudioPluginsAudioProcessorEditor::resized()
 {
     // This is generally where you'll want to lay out the positions of any
     // subcomponents in your editor..
+    gainSlider.setBounds(getLocalBounds());
+
+}
+void AudioPluginsAudioProcessorEditor::sliderValueChanged (juce::Slider* slider)
+{
+    if (slider == &gainSlider)
+    {
+        audioProcessor.rawvolume = pow(10, gainSlider.getValue() / 20);
+    }
 }
